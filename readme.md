@@ -1,105 +1,30 @@
+# Course management platform
 
-# Verzel - Fullstack JS Challenge
+A full-stack JavaScript application built for the Verzel technical challenge. Visitors can browse the public homepage and register. Signed-in users can manage course modules and lessons in an administrative dashboard.
 
-Projeto desenvolvido para o teste utilizando a linguagem `JavaScript`, com `Node JS` para o backend e `React JS` para o frontend.
+**React · Node.js · Sequelize · PostgreSQL · JWT · Docker Compose**
 
+## Explore the application
 
+- [Frontend pages](frontend/src/pages) include login, registration, the dashboard and module management.
+- [Backend routes](backend/src/routes.js) connect HTTP endpoints to [controllers](backend/src/controllers) for authentication, users, modules and classes.
+- [Backend documentation](backend) describes the API. The [database layer](backend/src/database) contains the database setup.
 
-## Rodando localmente (Docker)
+## Run with Docker Compose
 
-Este repositório permite a execução da aplicação utilizando o Docker. Caso ainda não possua, será necessário instalar os seguintes recursos:
-- Instale o [Docker](https://docs.docker.com/engine/install/)
+Install Docker with the Compose plugin. From the repository root, run
 
-Após feita a instalação, rode o seguinte comando na pasta raiz do repositório
-
-```bash
-  docker-compose up -d
-```
-Após esse processo, a aplicação estará rodando na segunte url:
-- <https://localhost:8000>
-## Instalação manual
-
-Caso não seja possível iniciar a aplicação utilizando o Docker, podemos também iniciá-la de forma manual:
-
-### Frontend
-
-- Acesse a pasta do frontend:
-
-```bash
-cd frontend
+```sh
+docker compose up -d
+docker compose ps
 ```
 
-- Instale as dependências:
+The [Compose file](docker-compose.yml) exposes the frontend on port 8000, the API on port 3000 and PostgreSQL on host port 5433. Open [the local frontend](http://localhost:8000) after the services start. If a service exits, inspect its logs with `docker compose logs backend` or `docker compose logs frontend`.
 
-```bash
-yarn
-ou
-npm install
-```
-- De start no projeto:
+## Run the JavaScript services separately
 
-```bash
-yarn start
-ou
-npm start
-```
-Após esse processo, o frontend estará rodando na segunte url:
-- <https://localhost:8000>
+With PostgreSQL configured for the backend, run `yarn install --frozen-lockfile` and `yarn start` in each of the [backend](backend) and [frontend](frontend) directories, using separate terminals.
 
-### Backend
+## Walkthrough
 
-- Acesse a pasta do backend:
-
-```bash
-cd backend
-```
-
-- Instale as dependências:
-
-```bash
-yarn
-ou
-npm install
-```
-- De start no projeto:
-
-```bash
-yarn start
-ou
-npm start
-```
-Após esse processo, o backend da aplicação estará rodando na segunte url:
-- <https://localhost:3000>
-
-***
-
-## Primeiros passos
-
-Após a aplicação iniciada, já temos um usuário registrado no banco com os seguintes dados:
-- E-mail: usuario@verzel.com.br
-- Senha: 1234
-
-Caso deseje cadastrar um novo usuário, basta navegar até a página de cadastro clicando no botão no topo direito da página.
-
-Após feito o login, será redirecionado para a Dashboard, que contém o total de aulas e de módulos cadastrados, e botões para a inserção de novos módulos e aulas.
-
-Ao lado esquerdo temos a barra de navegação do painel administrativo, contendo links para a Dashboard, Listagem de módulos e Listagem de aulas.
-
-Nas páginas de listagem é possível remover e editar o respectivo conteúdo, e também o cadastro de um novo registro.
-
-***
-## Documentação da API
-
-- [Documentação](https://github.com/gustavoluigi/verzel/tree/main/backend)
-
-***
-## Funcionalidades
-
-- [x]  Homepage pública e painel administrtivo privado
-- [x]  Cadastro de usuários
-- [x]  Cadastro, edição e remoção de módulos
-- [x]  Cadastro, edição e remoção de aulas
-- [x]  Autenticação utilizando JWT
-- [x]  Responsividade
-
-
+Register a local test user, sign in and check the dashboard totals. Create a module, add a lesson, edit its title and confirm the change in the list. Remove only the sample records you created. Use `docker compose down` to stop the local stack.
